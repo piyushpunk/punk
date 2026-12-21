@@ -1,48 +1,29 @@
 import { Link } from 'react-router-dom'
 
 /**
- * AKUMA brand logo (image wordmark).
- * Both marks are local files with REAL transparency (backgrounds converted to
- * alpha — see scripts history: `make-brand-bg-transparent`), so no CSS blend
- * tricks are needed and the artwork can hang below the header bar without
- * exposing a white/black box. The earlier Cloudinary copies carried baked-in
- * backgrounds, which caused the white strip under the header — keep using the
- * transparent local files unless re-uploading transparent versions to the CDN.
+ * PWIET brand logo — temporary text wordmark.
  *
- * `inverted` (header hover → olive bar) renders logo-cream.png; the mark
- * swells slightly and sinks toward the bar edge on hover.
+ * The old PNG wordmarks (logo-black.png / logo-cream.png) still show the
+ * AKUMA artwork, so the header renders a text wordmark in the same display
+ * font instead. Swap back to the image marks when AKUMA returns.
  *
- * The default mark is BLACK again (owner request, Sep 27 2026) — the olive
- * tint (logo-olive.png) is kept in the repo in case the earth-tone logo
- * returns.
- *
- * `?v=5` busts browser caches whenever the underlying PNGs change.
+ * `inverted` (header hover → olive bar) switches the wordmark to cream.
  */
 
 export default function Logo({ className = '', inverted = false }) {
   return (
     <Link
       to="/"
-      aria-label="AKUMA — home"
+      aria-label="PWIET — home"
       className={`inline-flex items-center ${className}`}
     >
-      <img
-        src={
-          inverted
-            ? '/assets/brand/logo-cream.png?v=5'
-            : '/assets/brand/logo-black.png?v=5'
-        }
-        alt="AKUMA"
-        width={629}
-        height={449}
-        decoding="async"
-        className={`w-auto -my-1 transition-all duration-300 ${
-          inverted
-            ? 'h-10 sm:h-12 nav:h-14 scale-110 origin-left translate-y-1'
-            : 'h-12 sm:h-16 nav:h-20'
-        }`}
-        draggable="false"
-      />
+      <span
+        className={`font-wordmark leading-none tracking-[0.02em] transition-all duration-300 ${
+          inverted ? 'text-bg-primary' : 'text-ink'
+        } ${inverted ? 'text-3xl sm:text-4xl nav:text-[2.75rem]' : 'text-3xl sm:text-4xl nav:text-5xl'}`}
+      >
+        PWIET
+      </span>
     </Link>
   )
 }

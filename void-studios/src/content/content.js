@@ -1,14 +1,14 @@
 // ==================================================================
-// AKUMA — site-wide copy & configuration
+// PWIET — site-wide copy & configuration
 // Edit brand text here; components read from this file.
 // ==================================================================
 
 export const BRAND = {
-  name: 'AKUMA',
+  name: 'PWIET',
   tagline: 'Bold streetwear. Limited drops. No restocks.',
   footerBlurb:
-    'AKUMA is a brand in the field of streetwear which we design, using a heavy fabric with a weight between 240 and 340 GSM, featuring trend-driven silhouettes and being released in limited editions. It is never produced on a large scale, always being done with intention.',
-  copyright: '© 2026 AKUMA',
+    'PWIET is a brand in the field of streetwear which we design, using a heavy fabric with a weight between 240 and 340 GSM, featuring trend-driven silhouettes and being released in limited editions. It is never produced on a large scale, always being done with intention.',
+  copyright: '© 2026 PWIET',
   madeIn: 'Made in India',
 }
 
@@ -19,7 +19,7 @@ export const ANNOUNCEMENTS = [
 
 export const TRUST_BADGES = ['SHIPS FAST', 'LIMITED DROPS', 'NO RESTOCKS']
 
-// Scrolling marquee strips (GENRAGE-style architecture, AKUMA copy)
+// Scrolling marquee strips (GENRAGE-style architecture, PWIET copy)
 export const MARQUEE_PRIMARY = [
   'NO RESTOCKS',
   'NEW DROP LIVE NOW',
@@ -28,7 +28,7 @@ export const MARQUEE_SECONDARY = [
   'LIMITED UNITS PER DROP',
   '240–460 GSM HEAVYWEIGHT',
   'MADE IN INDIA',
-  'AKUMA',
+  'PWIET',
 ]
 
 // Hero slideshow — placeholder media slots; swap srcs when campaign
@@ -98,8 +98,8 @@ export const FOOTER_LINKS = {
     { label: 'Returns & Exchange Policy', to: '/refund' },
     // FAQs page doesn't exist yet — WhatsApp is the live support channel,
     // and a dead footer link is worse than a direct line to the brand.
-    { label: 'FAQs', href: 'https://wa.me/919318407257?text=' + encodeURIComponent('Hi AKUMA! I have a question.') },
-    { label: 'Contact Us', href: 'mailto:akuma04313@gmail.com?subject=' + encodeURIComponent('Hi AKUMA — product question') },
+    { label: 'FAQs', href: 'https://wa.me/919318407257?text=' + encodeURIComponent('Hi PWIET! I have a question.') },
+    { label: 'Contact Us', href: 'mailto:akuma04313@gmail.com?subject=' + encodeURIComponent('Hi PWIET — product question') },
     { label: 'Terms of Service', to: '/terms' },
     { label: 'Privacy Policy', to: '/privacy' },
   ],
@@ -108,17 +108,17 @@ export const FOOTER_LINKS = {
     {
       label: 'WhatsApp',
       // 91 = India country code; pre-filled first message opens the chat ready to send
-      href: 'https://wa.me/919318407257?text=' + encodeURIComponent("Hi AKUMA! I have a question about a product."),
+      href: 'https://wa.me/919318407257?text=' + encodeURIComponent("Hi PWIET! I have a question about a product."),
     },
   ],
 }
 
 export const PROMO_CODES = {
-  AKUMA10: 10, // % off — mock validation lives in cart summary
+  PWIET10: 10, // % off — mock validation lives in cart summary
 }
 
-export const FREE_SHIPPING_THRESHOLD = 0 // 0 = no free tier — flat ₹49 on every order (must match backend)
-export const SHIPPING_FLAT_RATE = 49 // ₹ flat, charged whenever the bag has items (must match backend SHIPPING_FEE)
+export const FREE_SHIPPING_THRESHOLD = 0 // shipping is free on every order (must match backend)
+export const SHIPPING_FLAT_RATE = 0 // no shipping charge (must match backend SHIPPING_FEE)
 
 // ==================================================================
 // Admin-managed site media — fixed image slots the owner can replace

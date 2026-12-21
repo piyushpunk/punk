@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 import ProductImage from './ProductImage'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { BagIcon, HeartIcon } from './Icons'
 import { productHref } from '../lib/adapter'
-
-const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
 
 // Single-product spotlight (GENRAGE-style featured product section).
 // The product is resolved by Home (catalog-aware) and passed in.
 export default function FeaturedProduct({ product }) {
   const { addToCart, toggleWishlist, wishlist, toast, setCartOpen } = useStore()
+  const { fmt } = useCurrency()
   if (!product) return null
 
   const onSale = product.salePrice != null

@@ -87,7 +87,7 @@ export function MarkdownBlocks({ md }) {
 export default function PrivacyPolicyPage() {
   useSeo({
     title: 'Privacy Policy',
-    description: 'How AKUMA collects, uses and protects your personal data — accounts, orders, cookies and your rights under India’s DPDP Act.',
+    description: 'How PWIET collects, uses and protects your personal data — accounts, orders, cookies and your rights under India’s DPDP Act.',
     path: '/privacy',
   })
   const { toast } = useStore()

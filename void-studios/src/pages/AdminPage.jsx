@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { api } from '../lib/api'
 import { compressImage } from '../lib/imageUpload'
 import ProductImage from '../components/ProductImage'
+import CurrencySelect from '../components/CurrencySelect'
 
 // ==================================================================
 // Admin dashboard — product push/management for role:"admin" users.
@@ -11,7 +13,6 @@ import ProductImage from '../components/ProductImage'
 // role server-side on every mutation, so this is UX, not security.
 // ==================================================================
 
-const fmt = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`
 const COLLECTION_OPTIONS = ['new-arrivals', 'top-picks', 'basics', 'sale']
 const MAX_IMAGES = 3
 
@@ -35,6 +36,7 @@ import { useSeo } from '../lib/seo'
 export default function AdminPage() {
   useSeo({ title: 'Admin', path: '/admin', noindex: true })
   const { user, apiLive, boot, toast } = useStore()
+  const { fmt, fmtInr, currency } = useCurrency()
 
   // Declared BEFORE any effect that references it — the orders-loading
   // effect below lists isAdmin in its deps, and using a const before its
@@ -397,7 +399,11 @@ export default function AdminPage() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-accent">Dashboard</p>
             <h1 className="ak-section-title mt-1">Product Admin</h1>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 border border-line-soft px-3 py-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-soft">Display currency</span>
+              <CurrencySelect label="Dashboard display currency" />
+            </div>
             <button type="button" onClick={openNew} className="ak-btn-dark" disabled={busy}>
               + New Product
             </button>
@@ -406,6 +412,10 @@ export default function AdminPage() {
             <Link to="/admin/traffic" className="ak-btn-outline">Traffic →</Link>
           </div>
         </div>
+        <p className="mt-3 text-[11px] text-ink-soft">
+          Prices are saved and charged in INR (₹). Converted prices follow your display currency
+          ({currency}) using live exchange rates.
+        </p>
 
         {/* stats */}
         <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -471,6 +481,11 @@ export default function AdminPage() {
                   placeholder="5990"
                   required
                 />
+                {currency !== 'INR' && Number(form.basePrice) > 0 && (
+                  <p className="mt-1 text-[11px] text-ink-soft">
+                    ≈ {fmt(Number(form.basePrice))} in {currency} (stored as {fmtInr(Number(form.basePrice))})
+                  </p>
+                )}
               </div>
               <div>
                 <label className={labelCls} htmlFor="p-category">Category *</label>
@@ -598,6 +613,9 @@ export default function AdminPage() {
                     value={gen.price}
                     onChange={(e) => setGen((g) => ({ ...g, price: e.target.value }))}
                   />
+                  {currency !== 'INR' && gen.price !== '' && Number(gen.price) > 0 && (
+                    <p className="mt-1 text-[10px] text-ink-soft">≈ {fmt(Number(gen.price))}</p>
+                  )}
                 </div>
                 <button type="button" onClick={generateVariants} className="ak-btn-outline !mt-0">
                   Generate Matrix
@@ -643,6 +661,9 @@ export default function AdminPage() {
                       value={r.priceOverride}
                       onChange={(e) => updateRow(r.key, { priceOverride: e.target.value })}
                     />
+                    {currency !== 'INR' && r.priceOverride !== '' && Number(r.priceOverride) > 0 && (
+                      <span className="text-[10px] text-ink-soft">≈ {fmt(Number(r.priceOverride))}</span>
+                    )}
                     <button
                       type="button"
                       onClick={() => removeRow(r.key)}
@@ -784,7 +805,12 @@ export default function AdminPage() {
                         </div>
                       </td>
                       <td className="px-4 py-3 text-ink-soft">{categoryLabel(p)}</td>
-                      <td className="px-4 py-3">{fmt(p.basePrice)}</td>
+                      <td className="px-4 py-3">
+                        {fmt(p.basePrice)}
+                        {currency !== 'INR' && (
+                          <span className="block text-[11px] text-ink-soft">{fmtInr(p.basePrice)} INR</span>
+                        )}
+                      </td>
                       <td className={`px-4 py-3 ${stock === 0 ? 'font-semibold text-accent' : stock <= 10 ? 'text-accent' : ''}`}>
                         {stock}
                       </td>

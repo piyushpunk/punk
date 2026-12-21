@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { SITE_ORIGIN } from '../config/site'
 
-// ─── AKUMA SEO runtime ──────────────────────────────────────────────────────
+// ─── PWIET SEO runtime ──────────────────────────────────────────────────────
 // Single source of truth for per-route <head> management. SPA crawlers that
 // render JS (Google does) pick these up; the static defaults in index.html
 // cover crawlers that don't render JS. One hook call per page:
 //
-//   useSeo({ title: 'Tops — AKUMA', description: '…', path: '/tops' })
+//   useSeo({ title: 'Tops — PWIET', description: '…', path: '/tops' })
 //
 // `noindex: true` marks utility pages (cart, account, search…) so Google
 // doesn't waste crawl budget or rank shell pages. `schema` accepts JSON-LD
@@ -37,7 +37,7 @@ function upsertJsonLd(id, data) {
 
 export function useSeo({ title, description, path = '', noindex = false, schema = null }) {
   useEffect(() => {
-    const fullTitle = title ? `${title} — AKUMA` : 'AKUMA — Bold Streetwear. Limited Drops. No Restocks.'
+    const fullTitle = title ? `${title} — PWIET` : 'PWIET — Bold Streetwear. Limited Drops. No Restocks.'
 
     document.title = fullTitle
 
@@ -60,7 +60,7 @@ export function useSeo({ title, description, path = '', noindex = false, schema 
     upsertMeta('property', 'og:description', description ?? fullTitle)
     upsertMeta('property', 'og:type', 'website')
     upsertMeta('property', 'og:url', canonicalUrl)
-    upsertMeta('property', 'og:site_name', 'AKUMA')
+    upsertMeta('property', 'og:site_name', 'PWIET')
     upsertMeta('property', 'og:image', 'https://res.cloudinary.com/mak8wmjn/image/upload/f_auto,q_auto,w_1200/v1790320789/ghwjf.webp')
 
     // Twitter
@@ -75,7 +75,7 @@ export function useSeo({ title, description, path = '', noindex = false, schema 
       schema ?? {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'AKUMA',
+        name: 'PWIET',
         url: ORIGIN,
         logo: `${SITE_ORIGIN}/assets/brand/logo-black.png`,
         email: 'akuma04313@gmail.com',

@@ -9,7 +9,7 @@ import {
 } from '../lib/adapter'
 
 // ==================================================================
-// AKUMA store — backed by the Express API when reachable, falling
+// PWIET store — backed by the Express API when reachable, falling
 // back to the mock catalog/localStorage otherwise so the deployed
 // storefront still works before the backend is hosted.
 // ==================================================================
@@ -120,7 +120,9 @@ export function StoreProvider({ children }) {
     const data = await api.register({ name, email, password })
     const u = toUiUser(data.user)
     setUser(u)
-    return u
+    // emailSent/mailFailure come from the backend so the signup page can tell
+    // the truth when the activation mail could not be sent.
+    return { user: u, emailSent: data.emailSent !== false, mailFailure: data.mailFailure || null }
   }, [])
 
   const logout = useCallback(async () => {

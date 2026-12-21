@@ -1,4 +1,4 @@
-# AKUMA — Streetwear Storefront (Frontend)
+# PWIET — Streetwear Storefront (Frontend)
 
 Bold luxury streetwear brand site. Vite + React + Tailwind, frontend-only with mock data and local state, structured so a backend can be wired in without rewrites. 悪魔
 

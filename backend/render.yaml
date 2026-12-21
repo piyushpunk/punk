@@ -58,7 +58,7 @@ services:
       - key: BREVO_SENDER_EMAIL
         sync: false
       - key: BREVO_SENDER_NAME
-        value: AKUMA
+        value: PWIET
         sync: false
       # SMTP fallback (only useful for local dev — ignored once BREVO_API_KEY is set)
       - key: SMTP_HOST

@@ -7,7 +7,7 @@ import { useSeo } from '../lib/seo'
 export default function LoginPage() {
   useSeo({
     title: 'Log In',
-    description: 'Log in to your AKUMA account to track orders, save your wishlist and check out faster.',
+    description: 'Log in to your PWIET account to track orders, save your wishlist and check out faster.',
     path: '/login',
   })
   const { login, toast } = useStore()

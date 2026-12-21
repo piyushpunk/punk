@@ -44,7 +44,7 @@ export default function SearchOverlay({ open, onClose }) {
       <div className="ak-shell flex h-full flex-col pt-8">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-ink-soft">
-            Search AKUMA
+            Search PWIET
           </span>
           <button type="button" onClick={onClose} aria-label="Close search" className="p-2 hover:opacity-60">
             <CloseIcon size={22} />

@@ -7,7 +7,7 @@ import { useSeo } from '../lib/seo'
 export default function RefundPolicyPage() {
   useSeo({
     title: 'Return & Exchange Policy',
-    description: 'AKUMA returns, size exchanges (₹199 fee, 3-day window) and refunds for defective items — timelines and eligibility explained.',
+    description: 'PWIET returns, size exchanges (₹199 fee, 3-day window) and refunds for defective items — timelines and eligibility explained.',
     path: '/refund',
   })
   return (

@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { useSeo } from '../lib/seo'
 import { api } from '../lib/api'
 import { openRazorpayCheckout } from '../lib/razorpay'
 import { SHIPPING_FLAT_RATE } from '../content/content'
-
-const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
 
 const EMPTY_ADDRESS = {
   label: 'Home',
@@ -28,6 +27,7 @@ const EMPTY_ADDRESS = {
 export default function CheckoutPage() {
   useSeo({ title: 'Checkout', path: '/checkout', noindex: true })
   const { user, apiLive, cartLines, cartSubtotal, clearCart, toast } = useStore()
+  const { fmt, fmtInr, currency } = useCurrency()
 
   const [addresses, setAddresses] = useState(() => user?.addresses ?? [])
   const [addressId, setAddressId] = useState(
@@ -55,7 +55,7 @@ export default function CheckoutPage() {
       .catch(() => {})
   }, [apiLive, user])
 
-  // Flat ₹49 whenever the bag has items (threshold is 0 — no free tier).
+  // Shipping is free on every order (SHIPPING_FLAT_RATE = 0).
   const shipping = cartLines.length ? SHIPPING_FLAT_RATE : 0
   const total = useMemo(() => cartSubtotal + shipping, [cartSubtotal, shipping])
 
@@ -88,8 +88,8 @@ export default function CheckoutPage() {
       amount: payment.amount, // paise, from the server
       currency: payment.currency,
       order_id: rzpOrderId,
-      name: 'AKUMA',
-      description: 'AKUMA order',
+      name: 'PWIET',
+      description: 'PWIET order',
       prefill: {
         name: user?.name ?? '',
         email: user?.email ?? '',
@@ -176,7 +176,7 @@ export default function CheckoutPage() {
       <div className="bg-bg-primary">
         <div className="ak-shell py-20">
           <div className="mx-auto max-w-lg border border-line-soft bg-bg-primary p-8 text-center sm:p-10">
-            <p className="font-wordmark text-3xl tracking-[-0.01em]">AKUMA</p>
+            <p className="font-wordmark text-3xl tracking-[-0.01em]">PWIET</p>
             <h1 className="mt-4 text-lg font-medium">
               {done.pending ? 'Order placed' : 'Payment successful'}
             </h1>
@@ -440,6 +440,11 @@ export default function CheckoutPage() {
             <p className="mt-3 text-center text-[10px] uppercase tracking-[0.18em] text-ink-soft">
               Secure payment via Razorpay
             </p>
+            {currency !== 'INR' && (
+              <p className="mt-2 text-center text-[10px] leading-relaxed text-ink-soft">
+                Charged in INR ({fmtInr(total)}) — {currency} amount is approximate.
+              </p>
+            )}
             <Link
               to="/cart"
               className="mt-4 block text-center text-[11px] uppercase tracking-[0.2em] text-ink-soft underline-offset-4 hover:underline"

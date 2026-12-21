@@ -62,7 +62,7 @@ export default function CategoryPage({ mode, id, apiLive }) {
     mode === 'subcategory' ? `/${id}/${subcategory}` : mode === 'collection' ? `/${id}` : `/${id}`
   useSeo({
     title,
-    description: `Shop ${title?.toLowerCase()} from AKUMA — heavyweight streetwear, limited drops, no restocks. Free shipping above ₹5,000.`,
+    description: `Shop ${title?.toLowerCase()} from PWIET — heavyweight streetwear, limited drops, no restocks. Free shipping on every order.`,
     path: seoPath,
   })
 

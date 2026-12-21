@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import ProductImage from './ProductImage'
 import { CloseIcon, PlusIcon, MinusIcon, TrashIcon, BagIcon } from './Icons'
 import { productHref } from '../lib/adapter'
-
-const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
 
 // Slide-out mini cart — condensed line items, links to the full /cart page.
 // Cart mutations hit the backend in API mode, so per-line busy states and
 // error toasts are handled here (async), unlike the old sync mock version.
 export default function CartDrawer() {
   const { cartOpen, setCartOpen, cartLines, cartSubtotal, updateQty, removeLine, toast } = useStore()
+  const { fmt, currency } = useCurrency()
   const [busyLine, setBusyLine] = useState(null)
 
   // lock scroll while open
@@ -118,6 +118,11 @@ export default function CartDrawer() {
                 <span>Subtotal</span>
                 <span>{fmt(cartSubtotal)}</span>
               </div>
+              {currency !== 'INR' && (
+                <p className="mt-1 text-[10px] text-ink-soft">
+                  Approx. in {currency} · charged in INR
+                </p>
+              )}
               <Link to="/cart" onClick={() => setCartOpen(false)} className="ak-btn-dark mt-4 w-full">
                 View Bag
               </Link>

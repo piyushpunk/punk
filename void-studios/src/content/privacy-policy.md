@@ -1,10 +1,10 @@
-# AKUMA Privacy Policy
+# PWIET Privacy Policy
 
 *Last updated: 22 September 2026*
 
 ## 1. Introduction
 
-AKUMA operates the website https://akuma-store.vercel.app , an online store for streetwear and apparel based in India. We are AKUMA, registered in India. 
+PWIET operates the website https://akuma-store.vercel.app , an online store for streetwear and apparel based in India. We are PWIET, registered in India. 
 
 This Privacy Policy explains what personal information we collect when you visit the Site, create an account, shop with us, sign up for our newsletter, or contact us — and how we use, share, and protect that information. It applies to all visitors and customers of the Site.
 
@@ -59,7 +59,7 @@ The Site uses cookies — small text files stored on your device — and similar
 
 - **Essential cookies** — strictly necessary for the Site to work. They keep you logged in, remember your cart contents, and protect against fraud. The Site cannot function properly without them.
 - **Analytics cookies** — help us understand how visitors use the Site (which pages are popular, where visitors come from) so we can improve it. If we add an analytics tool (such as Google Analytics) in the future, we will update this section before it goes live.
-- **Marketing cookies** — used to show you relevant AKUMA ads on other platforms and measure how our campaigns perform. We do not currently set marketing cookies; if that changes, this section will be updated first.
+- **Marketing cookies** — used to show you relevant PWIET ads on other platforms and measure how our campaigns perform. We do not currently set marketing cookies; if that changes, this section will be updated first.
 
 ### Controlling cookies
 
@@ -132,7 +132,7 @@ We may update this policy from time to time — for example, when we launch onli
 
 Questions, requests, or complaints about this policy or your personal data? Contact our Grievance Officer:
 
-**AKUMA**
+**PWIET**
 Attn: Grievance Officer / Data Protection Contact
 
 - **Email:** (mailto:akuma04313@gmail.com

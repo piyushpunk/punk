@@ -1,5 +1,5 @@
 // ==================================================================
-// AKUMA — mock catalog (backend swaps in later; keep these fields)
+// PWIET — mock catalog (backend swaps in later; keep these fields)
 // images[]: first entry is the primary tile, second the hover swap.
 // Placeholder paths are intentional — drop real photos into
 // public/assets/products/ and update paths here (or via backend).
@@ -40,7 +40,7 @@ export const PRODUCTS = [
     images: [img('kanji-logo-tee-1'), img('kanji-logo-tee-2')],
     sizes: teeSizes,
     colors: ['White', 'Olive Green'],
-    description: 'Oversized tee with the AKUMA wordmark across the chest in puff print.',
+    description: 'Oversized tee with the PWIET wordmark across the chest in puff print.',
     care: 'Turn inside out before washing. Cold wash.',
     inStock: true,
     collections: ['new-arrivals', 'sale'],

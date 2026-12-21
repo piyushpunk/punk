@@ -1,23 +1,23 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { useSeo } from '../lib/seo'
 import ProductImage from '../components/ProductImage'
 import { BagIcon, TrashIcon, PlusIcon, MinusIcon } from '../components/Icons'
 import { PROMO_CODES, SHIPPING_FLAT_RATE } from '../content/content'
 import { productHref } from '../lib/adapter'
 
-const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
-
 export default function CartPage() {
   useSeo({ title: 'Your Bag', path: '/cart', noindex: true })
   const { cartLines, cartSubtotal, updateQty, removeLine, clearCart } = useStore()
+  const { fmt, fmtInr, currency } = useCurrency()
   const [promoInput, setPromoInput] = useState('')
   const [promo, setPromo] = useState(null) // { code, pct }
   const [promoError, setPromoError] = useState('')
 
   const discount = promo ? Math.round((cartSubtotal * promo.pct) / 100) : 0
-  // Flat ₹49 whenever the bag has items (threshold is 0 — no free tier).
+  // Shipping is free on every order (SHIPPING_FLAT_RATE = 0).
   const shipping = cartSubtotal === 0 ? 0 : SHIPPING_FLAT_RATE
   const total = cartSubtotal - discount + shipping
 
@@ -125,6 +125,11 @@ export default function CartPage() {
                 <dd>{fmt(total)}</dd>
               </div>
             </dl>
+            {currency !== 'INR' && (
+              <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
+                Amounts in {currency} are approximate. Payment is charged in INR ({fmtInr(total)}).
+              </p>
+            )}
 
             {/* promo */}
             <form onSubmit={applyPromo} className="mt-6">
@@ -134,7 +139,7 @@ export default function CartPage() {
                   id="promo"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
-                  placeholder="e.g. AKUMA10"
+                  placeholder="e.g. PWIET10"
                   className="ak-input"
                 />
                 <button type="submit" className="ak-btn-outline ml-2 shrink-0 px-4">Apply</button>

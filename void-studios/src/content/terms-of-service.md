@@ -1,10 +1,10 @@
-# AKUMA — Terms and Conditions
+# PWIET — Terms and Conditions
 
 Last Updated: 22/09/2026
 
-Welcome to AKUMA. These Terms and Conditions govern your access to and use of the website **AKUMA — Bold Streetwear** (the "Site") and any purchase you make from us. By accessing or using the Site, creating an account, or placing an order, you agree to be bound by these Terms. If you do not agree, please do not use the Site.
+Welcome to PWIET. These Terms and Conditions govern your access to and use of the website **PWIET — Bold Streetwear** (the "Site") and any purchase you make from us. By accessing or using the Site, creating an account, or placing an order, you agree to be bound by these Terms. If you do not agree, please do not use the Site.
 
-AKUMA is operated by AKUMA, a company registered in India.
+PWIET is operated by PWIET, a company registered in India.
 
 ---
 
@@ -36,7 +36,7 @@ You must be at least 18 years old to create an account or place an order on the 
 
 - Placing an order on the Site constitutes an offer to purchase, which we may accept or decline at our sole discretion (for reasons including but not limited to stock unavailability, pricing errors, or suspected fraudulent activity).
 - An order is confirmed only once you receive an order confirmation email/notification from us.
-- Payments are processed securely through our third-party payment gateway, **Razorpay**. AKUMA does not store your complete card or payment details.
+- Payments are processed securely through our third-party payment gateway, **Razorpay**. PWIET does not store your complete card or payment details.
 - We accept the following payment methods: cards, UPI, net banking, wallets, COD.
 - All applicable taxes, including GST, will be reflected in your order total at checkout.
 
@@ -71,7 +71,7 @@ You must be at least 18 years old to create an account or place an order on the 
 
 ## 8. Intellectual Property
 
-All content on the Site — including but not limited to the AKUMA name, logo, brand marks, product designs, photography, graphics, text, and layout — is the property of AKUMA and is protected under applicable intellectual property laws. You may not reproduce, copy, distribute, or otherwise use any content from the Site for commercial purposes without our prior written consent.
+All content on the Site — including but not limited to the PWIET name, logo, brand marks, product designs, photography, graphics, text, and layout — is the property of PWIET and is protected under applicable intellectual property laws. You may not reproduce, copy, distribute, or otherwise use any content from the Site for commercial purposes without our prior written consent.
 
 ---
 
@@ -82,7 +82,7 @@ You agree not to:
 - Place fraudulent, false, or unauthorized orders;
 - Scrape, copy, or reproduce any part of the Site without permission;
 - Misuse promotional codes or discounts (including combining codes not intended to be combined, or exploiting technical errors);
-- Resell products purchased from AKUMA without our prior written authorization;
+- Resell products purchased from PWIET without our prior written authorization;
 - Use the Site in any way that could damage, disable, or impair its functioning.
 
 We reserve the right to cancel orders and/or terminate accounts found in violation of this section.
@@ -91,13 +91,13 @@ We reserve the right to cancel orders and/or terminate accounts found in violati
 
 ## 10. User-Generated Content
 
-If the Site allows you to submit reviews, ratings, comments, or other content, you grant AKUMA a non-exclusive, royalty-free, worldwide right to use, reproduce, and display that content for marketing and promotional purposes. We reserve the right to moderate, edit, or remove any user-generated content at our discretion, including content that is offensive, false, or violates these Terms.
+If the Site allows you to submit reviews, ratings, comments, or other content, you grant PWIET a non-exclusive, royalty-free, worldwide right to use, reproduce, and display that content for marketing and promotional purposes. We reserve the right to moderate, edit, or remove any user-generated content at our discretion, including content that is offensive, false, or violates these Terms.
 
 ---
 
 ## 11. Limitation of Liability
 
-To the fullest extent permitted by law, AKUMA and its affiliates shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Site or products purchased, including but not limited to loss of use, data, or profits, product misuse, or delays beyond our reasonable control. Our total liability in connection with any order shall not exceed the amount paid for that order.
+To the fullest extent permitted by law, PWIET and its affiliates shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Site or products purchased, including but not limited to loss of use, data, or profits, product misuse, or delays beyond our reasonable control. Our total liability in connection with any order shall not exceed the amount paid for that order.
 
 ---
 
@@ -117,7 +117,7 @@ We may update or revise these Terms from time to time to reflect changes in our 
 
 If you have any questions about these Terms, please contact us at:
 
-**AKUMA**
+**PWIET**
 Email: akuma04313@gmail.com
 Phone: 9318407257
 

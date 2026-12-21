@@ -36,10 +36,10 @@ export default function VideoSection({ src, poster, banner, heading }) {
               onClick={toggle}
             />
           ) : banner ? (
-            <ProductImage src={banner} alt={heading || 'AKUMA campaign'} className="h-full w-full object-cover" />
+            <ProductImage src={banner} alt={heading || 'PWIET campaign'} className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-3">
-              <span className="font-wordmark text-4xl uppercase tracking-wide text-ink/15">AKUMA</span>
+              <span className="font-wordmark text-4xl uppercase tracking-wide text-ink/15">PWIET</span>
               <span className="text-[12px] uppercase tracking-[0.3em] text-ink-soft">Campaign film coming soon</span>
             </div>
           )}

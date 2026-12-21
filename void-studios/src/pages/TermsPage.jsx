@@ -7,7 +7,7 @@ import { useSeo } from '../lib/seo'
 export default function TermsPage() {
   useSeo({
     title: 'Terms & Conditions',
-    description: 'AKUMA terms of service — eligibility, orders & payments, shipping, returns & exchanges, cancellations and governing law for akuma streetwear orders.',
+    description: 'PWIET terms of service — eligibility, orders & payments, shipping, returns & exchanges, cancellations and governing law for PWIET streetwear orders.',
     path: '/terms',
   })
   return (

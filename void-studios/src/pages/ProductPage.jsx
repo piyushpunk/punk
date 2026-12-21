@@ -4,18 +4,18 @@ import ProductImage from '../components/ProductImage'
 import ProductCard from '../components/ProductCard'
 import { SkeletonProduct, SkeletonBlock } from '../components/Skeletons'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { useSeo } from '../lib/seo'
 import { productHref } from '../lib/adapter'
 import { SITE_ORIGIN } from '../config/site'
 import ProductReviews from '../components/ProductReviews'
 import { HeartIcon, BagIcon, ChevronLeftIcon, ChevronRightIcon } from '../components/Icons'
 
-const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
-
 export default function ProductPage() {
   const { productId } = useParams()
   const navigate = useNavigate()
   const { catalog, apiLive, addToCart, toggleWishlist, wishlist, toast, setCartOpen } = useStore()
+  const { fmt, fmtInr, currency, info } = useCurrency()
   // Accept BOTH URL styles: the pretty slug (/product/thorn-spine) and the
   // legacy Mongo id (/product/6ab8d721…) so old shared links keep working.
   const product = catalog.find((p) => p.id === productId || p.slug === productId)
@@ -54,8 +54,8 @@ export default function ProductPage() {
       '@type': 'Product',
       name: product.name,
       image: product.images?.[0] ? [product.images[0]] : undefined,
-      description: product.description ?? `${product.name} — AKUMA streetwear`,
-      brand: { '@type': 'Brand', name: 'AKUMA' },
+      description: product.description ?? `${product.name} — PWIET streetwear`,
+      brand: { '@type': 'Brand', name: 'PWIET' },
       offers: {
         '@type': 'Offer',
         priceCurrency: 'INR',
@@ -70,8 +70,8 @@ export default function ProductPage() {
   useSeo({
     title: product ? product.name : 'Product',
     description: product
-      ? `${product.name} — ₹${(product.salePrice ?? product.price).toLocaleString('en-IN')}. Heavyweight AKUMA streetwear. Limited drops, no restocks.`
-      : 'AKUMA product',
+      ? `${product.name} — ₹${(product.salePrice ?? product.price).toLocaleString('en-IN')}. Heavyweight PWIET streetwear. Limited drops, no restocks.`
+      : 'PWIET product',
     path: product ? productHref(product) : '',
     schema: productSchema,
   })
@@ -232,6 +232,11 @@ export default function ProductPage() {
                 <span className="text-sm text-ink-soft line-through">{fmt(product.price)}</span>
               )}
             </div>
+            {currency !== 'INR' && (
+              <p className="mt-1 text-[11px] text-ink-soft">
+                Shown in {info.name}. Payment is charged in INR ({fmtInr(displayPrice)}).
+              </p>
+            )}
             {onSale && selectedVariant?.priceOverride != null && selectedVariant.priceOverride > product.salePrice && (
               <p className="mt-1 text-[12px] text-ink-soft">
                 Other variants from {fmt(product.salePrice)}

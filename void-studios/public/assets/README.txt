@@ -1,4 +1,4 @@
-AKUMA placeholder asset folders
+PWIET placeholder asset folders
 ===============================
 
 products/     → product photos, referenced from src/data/products.js

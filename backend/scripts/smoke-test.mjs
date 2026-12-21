@@ -420,7 +420,7 @@ const order = checkoutRes.body.data.order;
 assert.equal(order.currentStatus, "pending_payment");
 assert.equal(order.subtotal, 4797);
 assert.equal(order.discount, 100);
-assert.equal(order.total, 4746); // flat ₹49 shipping (4797 − 100 + 49), no free tier
+assert.equal(order.total, 4697); // free shipping (4797 − 100 + 0)
 passed += 1;
 
 const stockAfter = (await Product.findById(productId)).findVariant(skuM).stock;

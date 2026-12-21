@@ -18,7 +18,7 @@ import { useSeo } from '../lib/seo'
 // Editorial split copy — placeholder; swap when brand copy is final.
 const EDITORIAL = {
   heading: 'From the Archive',
-  copy: 'Every AKUMA drop starts in the archive — heavyweight fabrics, references that outlive trends, and details that only show themselves after the tenth wear. Limited batches, hand-finished in the studio.',
+  copy: 'Every PWIET drop starts in the archive — heavyweight fabrics, references that outlive trends, and details that only show themselves after the tenth wear. Limited batches, hand-finished in the studio.',
   // Cloudinary delivery: f_auto picks WebP/AVIF per browser, q_auto tunes quality.
   img: 'https://res.cloudinary.com/mak8wmjn/image/upload/f_auto,q_auto,w_1400/v1790493830/archive.webp',
 }
@@ -164,7 +164,7 @@ export default function Home() {
   useSeo({
     title: 'Bold Streetwear. Limited Drops. No Restocks.',
     description:
-      'AKUMA is an Indian streetwear label — heavyweight tees, limited drops, no restocks. Shop the latest drop before it sells out.',
+      'PWIET is an Indian streetwear label — heavyweight tees, limited drops, no restocks. Shop the latest drop before it sells out.',
     path: '/',
   })
   const { catalog, apiLive, siteMedia } = useStore()

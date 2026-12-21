@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { api } from '../lib/api'
 
 // ==================================================================
@@ -7,8 +8,6 @@ import { api } from '../lib/api'
 // below the customer's own history (admins only). The API re-checks
 // the admin role server-side on every call; this is UX, not security.
 // ==================================================================
-
-const fmt = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`
 
 const NEXT_STATUSES = {
   pending_payment: ['confirmed', 'cancelled'],
@@ -33,6 +32,7 @@ const STATUS_FILTERS = [
 
 export default function AdminOrders() {
   const { toast, apiLive } = useStore()
+  const { fmt, fmtInr, currency } = useCurrency()
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -142,7 +142,12 @@ export default function AdminOrders() {
                     </p>
                   ))}
                 </td>
-                <td className="px-4 py-4 font-semibold">{fmt(o.total)}</td>
+                <td className="px-4 py-4 font-semibold">
+                  {fmt(o.total)}
+                  {currency !== 'INR' && (
+                    <span className="block text-[11px] font-normal text-ink-soft">{fmtInr(o.total)} INR</span>
+                  )}
+                </td>
                 <td className="px-4 py-4">
                   <span className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${
                     o.payment?.status === 'captured' || o.payment?.status === 'authorized'

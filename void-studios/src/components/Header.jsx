@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import Logo from './Logo'
 import SearchOverlay from './SearchOverlay'
+import CurrencySelect from './CurrencySelect'
 import {
   SearchIcon, UserIcon, HeartIcon, BagIcon, MenuIcon, CloseIcon, ChevronDownIcon,
 } from './Icons'
@@ -206,6 +207,7 @@ export default function Header() {
 
           {/* RIGHT: icon group */}
           <div className="flex items-center gap-0.5 sm:gap-1">
+            <CurrencySelect dark={headHover} className="mr-1 hidden sm:inline-flex" label="Display currency" />
             <button type="button" className={iconBtn(headHover)} onClick={() => setSearchOpen(true)} aria-label="Search">
               <SearchIcon />
             </button>
@@ -304,6 +306,10 @@ export default function Header() {
                   <Link to="/register" className="py-1">Create Account</Link>
                 </div>
               )}
+              <div className="mt-2 flex items-center gap-2">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-ink-soft">Currency</span>
+                <CurrencySelect label="Display currency" />
+              </div>
             </div>
           </div>
         </div>

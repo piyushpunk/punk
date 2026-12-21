@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { useSeo } from '../lib/seo'
 import { api } from '../lib/api'
 import AdminOrders from '../components/AdminOrders'
-
-const fmt = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
 const STATUS_STEPS = ['confirmed', 'processing', 'shipped', 'delivered']
 
@@ -47,7 +46,7 @@ function ExchangeWindowCard({ order }) {
   const mailLink = `mailto:${EXCHANGE_EMAIL}?subject=${encodeURIComponent(
     `Exchange request — ${order.orderNumber}`,
   )}&body=${encodeURIComponent(
-    `Hi AKUMA!\n\nI'd like to request an exchange for order ${order.orderNumber}.\n\nItems: ${itemsLabel}\nReason: \n\nThanks!`,
+    `Hi PWIET!\n\nI'd like to request an exchange for order ${order.orderNumber}.\n\nItems: ${itemsLabel}\nReason: \n\nThanks!`,
   )}`
 
   return (
@@ -165,6 +164,7 @@ function StatusTimeline({ order }) {
 export default function OrdersPage() {
   useSeo({ title: 'My Orders', path: '/orders', noindex: true })
   const { user, boot, apiLive } = useStore()
+  const { fmt, fmtInr, currency } = useCurrency()
   const [orders, setOrders] = useState(null) // null = loading
   const [error, setError] = useState(null)
 
@@ -244,7 +244,12 @@ export default function OrdersPage() {
                     {o.items.map((it) => `${it.name} × ${it.quantity}`).join(', ')}
                   </p>
                   <div className="mt-3 flex items-center justify-between">
-                    <p className="text-sm font-semibold">{fmt(o.total)}</p>
+                    <p className="text-sm font-semibold">
+                      {fmt(o.total)}
+                      {currency !== 'INR' && (
+                        <span className="ml-1 text-[11px] font-normal text-ink-soft">· {fmtInr(o.total)} INR</span>
+                      )}
+                    </p>
                     <p className="text-[11px] uppercase tracking-[0.2em] text-ink-soft">Details →</p>
                   </div>
                 </Link>
@@ -265,6 +270,7 @@ export function OrderDetailPage() {
   useSeo({ title: 'Order Details', path: '/orders', noindex: true })
   const { id } = useParams()
   const { user, boot } = useStore()
+  const { fmt, fmtInr, currency } = useCurrency()
   const [order, setOrder] = useState(null)
   const [error, setError] = useState(null)
   const [cancelling, setCancelling] = useState(false)
@@ -351,7 +357,7 @@ export function OrderDetailPage() {
                     {it.image ? (
                       <img src={it.image} alt={it.name} className="h-full w-full object-cover" />
                     ) : (
-                      <span className="flex h-full w-full items-center justify-center font-wordmark text-xs text-ink/25">AKUMA</span>
+                      <span className="flex h-full w-full items-center justify-center font-wordmark text-xs text-ink/25">PWIET</span>
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -382,6 +388,11 @@ export function OrderDetailPage() {
                 <div className="flex justify-between"><dt className="text-ink-soft">Shipping</dt><dd>{order.shippingFee === 0 ? 'FREE' : fmt(order.shippingFee)}</dd></div>
                 <div className="flex justify-between border-t border-line-soft pt-3 text-base font-semibold"><dt>Total</dt><dd>{fmt(order.total)}</dd></div>
               </dl>
+              {currency !== 'INR' && (
+                <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
+                  Converted from INR for display. The original charge was {fmtInr(order.total)} INR.
+                </p>
+              )}
               {order.payment && (
                 <p className="mt-4 text-[12px] text-ink-soft">
                   Payment: {order.payment.status === 'captured' || order.payment.status === 'authorized' ? 'Paid' : statusLabel(order.payment.status)}

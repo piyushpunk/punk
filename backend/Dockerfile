@@ -1,4 +1,4 @@
-# ── AKUMA API — Render/any-Docker production image ───────
+# ── PWIET API — Render/any-Docker production image ───────
 FROM node:20-slim
 
 WORKDIR /app

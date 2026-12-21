@@ -1,9 +1,9 @@
 
-# AKUMA — BOLD STREETWEAR
+# PWIET — BOLD STREETWEAR
 
 > **Heavyweight streetwear & archival thrift — New Delhi, India**
 
-**AKUMA** is an independent studio from New Delhi working at the crossing point of two obsessions: **archival thrift** — hunting, restoring and re-issuing pieces that already lived a life — and **heavyweight streetwear**, cut from dense 240–340 GSM cotton built to hold its shape for years, not seasons.
+**PWIET** is an independent studio from New Delhi working at the crossing point of two obsessions: **archival thrift** — hunting, restoring and re-issuing pieces that already lived a life — and **heavyweight streetwear**, cut from dense 240–340 GSM cotton built to hold its shape for years, not seasons.
 
 Every drop is a limited batch, hand-finished and often one-of-one. Once it's gone, it's gone — no restocks, no reprints.
 
@@ -13,7 +13,7 @@ Every drop is a limited batch, hand-finished and often one-of-one. Once it's gon
 
 - **One-of-One Hand-Painted Tees** — original artwork painted by hand; no two pieces ever identical
 - **Heavyweight Essentials** — boxy hoodies, distressed tees and mocknecks in 240–340 GSM loopback French terry and combed cotton
-- **Archive Restorations** — curated thrift finds, cleaned, repaired and re-issued under the AKUMA archive label
+- **Archive Restorations** — curated thrift finds, cleaned, repaired and re-issued under the PWIET archive label
 - **Objects & Accessories** — leather goods, headwear and studio oddities from past collections
 
 ---
@@ -37,4 +37,4 @@ New batches release as limited drops announced on the store. Past drops have sol
 
 📍 **New Delhi, India**
 
-© 2026 **AKUMA**
+© 2026 **PWIET**

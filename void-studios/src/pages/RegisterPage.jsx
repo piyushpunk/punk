@@ -7,7 +7,7 @@ import { useSeo } from '../lib/seo'
 export default function RegisterPage() {
   useSeo({
     title: 'Create Account',
-    description: 'Create an AKUMA account — first access to limited drops, order tracking and a saved wishlist.',
+    description: 'Create a PWIET account — first access to limited drops, order tracking and a saved wishlist.',
     path: '/register',
   })
   const { register, toast } = useStore()
@@ -15,6 +15,7 @@ export default function RegisterPage() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', terms: false })
   const [error, setError] = useState('')
   const [pendingEmail, setPendingEmail] = useState(null) // set after signup → activation notice
+  const [mailFailed, setMailFailed] = useState(false)
 
   const [busy, setBusy] = useState(false)
 
@@ -28,11 +29,16 @@ export default function RegisterPage() {
     setBusy(true)
     setError('')
     try {
-      await register(form.name.trim(), form.email, form.password)
+      const res = await register(form.name.trim(), form.email, form.password)
       // Account exists but is locked until the emailed activation link is
       // used — show the activation notice instead of logging straight in.
       setPendingEmail(form.email)
-      toast('Account created — check your email to activate it')
+      setMailFailed(res?.emailSent === false)
+      toast(
+        res?.emailSent === false
+          ? 'Account created — activation email could not be sent'
+          : 'Account created — check your email to activate it',
+      )
     } catch (err) {
       setError(err.message || 'Could not create your account.')
     } finally {
@@ -65,19 +71,33 @@ export default function RegisterPage() {
 
           {pendingEmail ? (
             <div className="mt-8 space-y-4 text-center">
-              <p className="text-[13px] leading-relaxed">
-                We sent an activation link to <strong>{pendingEmail}</strong>.
-                Open it to activate your account — the link is valid for{' '}
-                <strong>24 hours</strong>.
-              </p>
+              {mailFailed ? (
+                <p className="text-[13px] leading-relaxed text-accent">
+                  Your account was created, but we could not send the activation email to{' '}
+                  <strong>{pendingEmail}</strong>. You cannot log in until the email is sent.
+                  Try resending in a few minutes, or contact us on WhatsApp.
+                </p>
+              ) : (
+                <p className="text-[13px] leading-relaxed">
+                  We sent an activation link to <strong>{pendingEmail}</strong>.
+                  Open it to activate your account — the link is valid for{' '}
+                  <strong>24 hours</strong>.
+                </p>
+              )}
               <p className="text-[12px] text-ink-soft">
                 Didn&apos;t get it? Check spam, or{' '}
                 <button
                   type="button"
                   onClick={async () => {
                     try {
-                      await api.resendVerification(pendingEmail)
-                      toast('Activation link sent again')
+                      const data = await api.resendVerification(pendingEmail)
+                      if (data?.delivered === false) {
+                        setMailFailed(true)
+                        toast('Could not send the email — try again in a few minutes')
+                      } else {
+                        setMailFailed(false)
+                        toast('Activation link sent again')
+                      }
                     } catch {
                       toast('Could not resend — try again in a minute')
                     }

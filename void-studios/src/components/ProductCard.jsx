@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import ProductImage from './ProductImage'
 import { HeartIcon, BagIcon } from './Icons'
 import { useStore } from '../context/StoreContext'
+import { useCurrency } from '../context/CurrencyContext'
 import { productHref } from '../lib/adapter'
-
-const fmt = (n) => `₹${n.toLocaleString('en-IN')}`
 
 // Shared product tile used on home, category grids, wishlist and search.
 export default function ProductCard({ product }) {
   const { wishlist, toggleWishlist, addToCart, toast } = useStore()
+  const { fmt } = useCurrency()
   const wished = wishlist.includes(product.id)
   const onSale = product.salePrice != null
   const discount = onSale ? Math.round((1 - product.salePrice / product.price) * 100) : 0

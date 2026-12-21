@@ -1,5 +1,5 @@
 /**
- * Seeds the AKUMA catalog into MongoDB. IDEMPOTENT — brand, categories and
+ * Seeds the PWIET catalog into MongoDB. IDEMPOTENT — brand, categories and
  * products are keyed by slug (created only when missing), so it can run on
  * every boot / be re-run safely. Prints the seeded admin credentials once.
  *
@@ -12,7 +12,7 @@ require("dotenv").config({ path: require("path").join(__dirname, "..", ".env") }
 
 const mongoose = require("mongoose");
 
-const BRAND = { name: "AKUMA", slug: "akuma", logoUrl: "" };
+const BRAND = { name: "PWIET", slug: "akuma", logoUrl: "" };
 
 const CATEGORIES = [
   { name: "Tops", slug: "tops", parent: null },
@@ -29,7 +29,7 @@ const CATEGORIES = [
 // [name, categorySlug, basePrice, salePrice, sizes, colors, collections, description]
 const PRODUCTS = [
   ["Oni Blank Tee", "tshirts", 2490, null, ["S","M","L","XL","XXL"], ["White","Black"], ["new-arrivals","basics"], "Heavyweight 260 GSM boxy tee with tonal back-neck embroidery."],
-  ["Kanji Logo Tee", "tshirts", 2790, 1990, ["S","M","L","XL","XXL"], ["White","Olive Green"], ["new-arrivals","sale"], "Oversized tee with the AKUMA wordmark across the chest in puff print."],
+  ["Kanji Logo Tee", "tshirts", 2790, 1990, ["S","M","L","XL","XXL"], ["White","Olive Green"], ["new-arrivals","sale"], "Oversized tee with the PWIET wordmark across the chest in puff print."],
   ["Temple Wash Tee", "tshirts", 2590, null, ["S","M","L","XL"], ["Brown"], ["basics"], "Garment-dyed heavyweight tee with a lived-in wash and dropped shoulders."],
   ["Shinigami Hoodie", "hoodies", 5490, null, ["S","M","L","XL","XXL"], ["Black","White"], ["new-arrivals","top-picks"], "460 GSM brushed-back fleece hoodie, double-layered hood, ribbed cuffs."],
   ["Oni Mask Hoodie", "hoodies", 5990, 4490, ["S","M","L","XL"], ["Black"], ["top-picks","sale"], "Premium heavyweight hoodie with puff-print oni mask artwork."],
@@ -42,7 +42,7 @@ const PRODUCTS = [
 ];
 
 const ADMIN = {
-  name: "AKUMA Admin",
+  name: "PWIET Admin",
   email: process.env.SEED_ADMIN_EMAIL || "admin@akuma.test",
   password: process.env.SEED_ADMIN_PASSWORD || "akuma-admin-123",
 };

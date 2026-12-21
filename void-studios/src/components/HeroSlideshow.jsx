@@ -22,7 +22,7 @@ export default function HeroSlideshow() {
             overlay content for flex space — in-flow images squeeze the
             layout and shove the text sideways) --- */}
         <div className="absolute inset-0">
-          <ProductImage src={resolveMedia(siteMedia, 'hero')} alt="AKUMA" priority className="h-full w-full object-cover" />
+          <ProductImage src={resolveMedia(siteMedia, 'hero')} alt="PWIET" priority className="h-full w-full object-cover" />
         </div>
 
         {/* --- overlay content: tagline chip and wordmark removed by owner
@@ -32,8 +32,8 @@ export default function HeroSlideshow() {
             sat above it. The sr-only H1 keeps the homepage's SEO heading
             intact. --- */}
         <div className="relative z-10 flex flex-col items-center gap-6 px-6 text-center">
-          <h1 className="sr-only">AKUMA — Bold Streetwear</h1>
-          <div aria-hidden="true" className="invisible select-none font-wordmark text-[clamp(2.5rem,8.5vw,6.5rem)] leading-[0.9] tracking-[-0.01em]">AKUMA</div>
+          <h1 className="sr-only">PWIET — Bold Streetwear</h1>
+          <div aria-hidden="true" className="invisible select-none font-wordmark text-[clamp(2.5rem,8.5vw,6.5rem)] leading-[0.9] tracking-[-0.01em]">PWIET</div>
           <Link to={slide.to} className="ak-btn-dark mt-2">{slide.cta}</Link>
         </div>
       </div>

@@ -10,14 +10,14 @@ const money = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 const shell = (title, bodyHtml) => `
 <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;background:#F5EFE3;color:#3E4822;">
   <div style="background:#4F5B2A;padding:18px 24px;">
-    <span style="font-size:22px;letter-spacing:2px;color:#F5EFE3;font-weight:bold;">AKUMA</span>
+    <span style="font-size:22px;letter-spacing:2px;color:#F5EFE3;font-weight:bold;">PWIET</span>
   </div>
   <div style="padding:24px;">
     <h2 style="margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:1px;">${title}</h2>
     ${bodyHtml}
   </div>
   <div style="padding:16px 24px;border-top:1px solid #C3B48F;font-size:12px;color:#55492F;">
-    AKUMA — limited drops, no restocks. Questions? Reply to this email or DM us on Instagram.
+    PWIET — limited drops, no restocks. Questions? Reply to this email or DM us on Instagram.
   </div>
 </div>`;
 
@@ -54,7 +54,7 @@ const statusLabel = (s) => s.replace(/_/g, " ").toUpperCase();
 
 /** Order placed — sent right after checkout (payment may still be pending). */
 export const orderPlacedEmail = (order) => ({
-  subject: `Order ${order.orderNumber} placed — AKUMA`,
+  subject: `Order ${order.orderNumber} placed — PWIET`,
   html: shell(
     "Order received",
     `<p style="margin:0 0 12px;font-size:14px;">Hi — thanks for your order. Here's what you got:</p>
@@ -71,7 +71,7 @@ export const orderPlacedEmail = (order) => ({
 
 /** Payment captured — confirmation. */
 export const orderConfirmedEmail = (order) => ({
-  subject: `Order ${order.orderNumber} confirmed — AKUMA`,
+  subject: `Order ${order.orderNumber} confirmed — PWIET`,
   html: shell(
     "Payment confirmed",
     `<p style="margin:0 0 12px;font-size:14px;">Payment received — order <strong>${order.orderNumber}</strong> is confirmed and heading to production.</p>
@@ -85,7 +85,7 @@ export const orderConfirmedEmail = (order) => ({
 
 /** Status update — shipped (with tracking), delivered, cancelled, refunded. */
 export const orderStatusEmail = (order, entry) => ({
-  subject: `Order ${order.orderNumber}: ${statusLabel(entry.status)} — AKUMA`,
+  subject: `Order ${order.orderNumber}: ${statusLabel(entry.status)} — PWIET`,
   html: shell(
     `Order ${statusLabel(entry.status)}`,
     `<p style="margin:0 0 12px;font-size:14px;">Your order <strong>${order.orderNumber}</strong> is now <strong>${statusLabel(entry.status)}</strong>.</p>

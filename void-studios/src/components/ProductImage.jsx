@@ -17,7 +17,7 @@ export default function ProductImage({ src, alt, className = '', priority = fals
         aria-label={alt}
       >
         <span className="font-wordmark text-3xl uppercase tracking-wide text-ink/15">
-          AKUMA
+          PWIET
         </span>
         <span className="text-[9px] uppercase tracking-[0.3em] text-ink-soft">
           Image coming soon

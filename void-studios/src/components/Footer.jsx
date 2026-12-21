@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="ak-shell grid gap-10 py-14 sm:grid-cols-3 lg:gap-8">
         {/* brand */}
         <div>
-          <p className="font-wordmark text-2xl tracking-[-0.01em]">AKUMA</p>
+          <p className="font-wordmark text-2xl tracking-[-0.01em]">PWIET</p>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-bg-primary/80">
             {BRAND.footerBlurb}
           </p>

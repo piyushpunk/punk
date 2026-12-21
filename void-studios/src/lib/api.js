@@ -1,5 +1,5 @@
 // ==================================================================
-// AKUMA → Express API client.
+// PWIET → Express API client.
 // Base URL comes from VITE_API_URL (set in .env / Vercel env vars),
 // falling back to the local dev server. All requests send cookies
 // (credentials: 'include') because auth is httpOnly JWT cookies.

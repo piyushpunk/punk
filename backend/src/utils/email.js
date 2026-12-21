@@ -26,7 +26,7 @@ const sendViaBrevo = async ({ to, subject, text, html }) => {
     process.env.BREVO_SENDER_EMAIL ||
     process.env.SMTP_FROM ||
     process.env.SMTP_USER;
-  const senderName = process.env.BREVO_SENDER_NAME || "AKUMA";
+  const senderName = process.env.BREVO_SENDER_NAME || "PWIET";
 
   try {
     // AbortSignal.timeout guards the whole call; Node 20+ has global fetch.
