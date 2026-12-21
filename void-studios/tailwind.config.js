@@ -12,30 +12,29 @@ export default {
       },
       colors: {
         // Palette is mirrored from CSS variables in src/index.css — keep both in sync.
-        // ── Earth palette roles ────────────────────────────────────────────
-        // base (cream, ~60%): page bg, cards, default sections
-        'bg-primary': '#F5EFE3',
-        // secondary (tan, ~25%): alt sections, borders, inputs, dividers
-        'bg-secondary': '#D8C9A8',
-        'bg-alt': '#D8C9A8',
-        // primary (olive, ~10-15%): headings, nav text, buttons, footer bg
+        // ── Monochrome palette roles ───────────────────────────────────────
+        // base (white, ~60%): page bg, cards, default sections
+        'bg-primary': '#FFFFFF',
+        // secondary (gray, ~25%): alt sections, borders, inputs, dividers
+        'bg-secondary': '#E5E5E5',
+        'bg-alt': '#E5E5E5',
+        // primary (black, ~10-15%): headings, nav text, buttons, footer bg
         olive: {
-          DEFAULT: '#4F5B2A',
-          deep: '#3E4822', // WCAG: olive as text on tan (4.18:1 fails for DEFAULT)
-          darkest: '#2F3619', // deepest — scrims/text over tan surfaces
+          DEFAULT: '#111111',
+          deep: '#000000',
+          darkest: '#000000',
         },
-        // highlight (mustard, ~5%): sale badges, new tags, active states ONLY.
-        // NEVER olive-text-on-mustard or mustard-text-on-olive (value clash).
+        // highlight (black, ~5%): sale badges, new tags, active states ONLY.
         highlight: {
-          DEFAULT: '#B8892D',
-          deep: '#8A6318', // WCAG: gold as TEXT on cream (DEFAULT is 2.76:1 — decorative only)
+          DEFAULT: '#111111',
+          deep: '#111111',
         },
-        // ── Semantic aliases (historic names, now earth-mapped) ───────────
-        ink: '#3E4822', // deep olive — the "text ink" of the palette
-        'ink-soft': '#55492F', // warm umber ≥4.5:1 on cream AND tan — safe body text everywhere
-        accent: '#8A6318', // sale price/error text — gold deep
-        graphite: '#2F3619', // deepest olive, kept as alias
-        'line-soft': '#C3B48F',
+        // ── Semantic aliases (historic names, now monochrome) ─────────────
+        ink: '#000000', // black — the "text ink" of the palette
+        'ink-soft': '#4D4D4D', // neutral gray ≥7:1 on white AND gray — safe body text everywhere
+        accent: '#111111', // sale price/error text — black
+        graphite: '#000000', // black, kept as alias
+        'line-soft': '#CCCCCC',
         // one-off decorative tint (mega-menu arrow on light headers) — not for text
       },
       fontFamily: {

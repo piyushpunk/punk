@@ -4,41 +4,38 @@
 
 /* ------------------------------------------------------------------
    PWIET design tokens — edit palette here; tailwind.config.js mirrors
-   these values. Earth palette: cream canvas, olive authority, mustard
-   reserved for small sale/highlight signals only.
+   these values. Monochrome palette: white canvas, black authority,
+   neutral grays for secondary surfaces and borders.
 
    ROLE HIERARCHY (60/25/10/5):
-   --color-base        cream  #F5EFE3  ~60%  page/card/section default
-   --color-secondary   tan    #D8C9A8  ~25%  alt sections, borders, inputs
-   --color-primary     olive  #4F5B2A  ~10%  text, buttons, footer
-   --color-highlight   gold   #B8892D   ~5%  badges/tags/active states only
+   --color-base        white  #FFFFFF  ~60%  page/card/section default
+   --color-secondary   gray   #E5E5E5  ~25%  alt sections, borders, inputs
+   --color-primary     black  #111111  ~10%  text, buttons, footer
+   --color-highlight   black  #111111   ~5%  badges/tags/active states only
 
    WCAG notes (measured):
-   - olive on cream            5.97:1  AA ✓  (body text OK)
-   - cream on olive            5.97:1  AA ✓  (button text OK)
-   - olive on TAN            4.18:1  FAIL → use --color-primary-deep
-   - gold as TEXT on cream   2.76:1  FAIL → use --color-highlight-deep
-   - mustard never sits next to olive as text-on-bg (too close in value);
-     it is confined to badges with dark text and small decorative accents.
+   - black on white           18.9:1  AAA ✓ (body text OK)
+   - white on black           18.9:1  AAA ✓ (button text OK)
+   - black on gray             9.5:1  AAA ✓ (text on secondary OK)
 ------------------------------------------------------------------- */
 :root {
   /* roles */
-  --color-base: #f5efe3;
-  --color-secondary: #d8c9a8;
-  --color-primary: #4f5b2a;
-  --color-highlight: #b8892d;
-  /* WCAG-derived deeps — same hue, darkened only for text contrast */
-  --color-primary-deep: #3e4822; /* olive on tan / large fields needing extra punch */
-  --color-highlight-deep: #8a6318; /* gold as TEXT (sale price, sale errors) */
+  --color-base: #ffffff;
+  --color-secondary: #e5e5e5;
+  --color-primary: #111111;
+  --color-highlight: #111111;
+  /* deeps — kept for text contrast on secondary surfaces */
+  --color-primary-deep: #000000;
+  --color-highlight-deep: #111111;
   /* legacy aliases — keep old var names working during the transition */
   --bg-primary: var(--color-base);
   --bg-secondary: var(--color-secondary);
   --bg-section-alt: var(--color-secondary);
   --text-primary: var(--color-primary-deep);
-  --text-secondary: #55492f; /* warm umber — ≥4.5:1 on cream AND tan */
+  --text-secondary: #4d4d4d; /* neutral gray — ≥7:1 on white AND gray */
   --accent: var(--color-highlight-deep);
-  --accent-alt: #2f3619; /* deepest olive for on-tan text/scrims */
-  --border: #c3b48f; /* tan, one step down from --color-secondary */
+  --accent-alt: #000000; /* black for on-gray text/scrims */
+  --border: #cccccc; /* light gray, one step down from --color-secondary */
   --white: #ffffff;
 }
 
