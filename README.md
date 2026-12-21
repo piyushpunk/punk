@@ -31,7 +31,7 @@ Every drop is a limited batch, hand-finished and often one-of-one. Once it's gon
 
 New batches release as limited drops announced on the store. Past drops have sold out — follow the store to catch the next one.
 
-🛒 **Official store:** [akuma-store.vercel.app](https://akuma-store.vercel.app/)
+🛒 **Official store:** [pwiet.vercel.app](https://pwiet.vercel.app/)
 
 ---
 

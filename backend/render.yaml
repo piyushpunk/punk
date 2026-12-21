@@ -73,10 +73,10 @@ services:
         sync: false
       # ── URLs — REPLACE <your-subdomain> after Render assigns the service URL ──
       - key: CORS_ORIGIN           # comma-separated list of allowed browser origins
-        value: https://punkstudios.vercel.app
+        value: https://pwiet.vercel.app
         sync: false
       - key: FRONTEND_URL          # password-reset links point here
-        value: https://punkstudios.vercel.app
+        value: https://pwiet.vercel.app
         sync: false
       # Optional: keep cookies SameSite=lax if you later serve frontend + API
       # from one domain; leave unset in production (defaults to SameSite=None).

@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /account
 Disallow: /reset-password
 
-Sitemap: https://akuma-store.vercel.app/sitemap.xml
+Sitemap: https://pwiet.vercel.app/sitemap.xml

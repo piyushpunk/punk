@@ -65,7 +65,7 @@ for (let i = 0; i < 60; i++) {
 if (!ready) throw new Error("timeout waiting for READY");
 console.log("\nREADY");
 
-for (const domain of ["punkstudios.vercel.app", "akuma-store.vercel.app"]) {
+for (const domain of ["pwiet.vercel.app", "akuma-store.vercel.app", "punkstudios.vercel.app"]) {
   const a = await (await fetch(
     `https://api.vercel.com/v2/deployments/${dplId}/aliases`,
     {
@@ -76,4 +76,4 @@ for (const domain of ["punkstudios.vercel.app", "akuma-store.vercel.app"]) {
   )).json();
   console.log("alias", domain, a.error ? JSON.stringify(a.error) : "OK");
 }
-console.log("DONE -> https://punkstudios.vercel.app + https://akuma-store.vercel.app");
+console.log("DONE -> https://pwiet.vercel.app");

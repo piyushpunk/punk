@@ -12,4 +12,4 @@
 //   3. void-studios/src/content/privacy-policy.md (legal contact text)
 // Then rebuild + deploy; Google re-consolidates automatically.
 // ==================================================================
-export const SITE_ORIGIN = 'https://akuma-store.vercel.app'
+export const SITE_ORIGIN = 'https://pwiet.vercel.app'
