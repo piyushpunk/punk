@@ -34,6 +34,22 @@ const WAKE_RETRY_WAIT_MS = 10_000
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+/**
+ * True when a response means "the free Render backend is still waking".
+ * Besides 502/503/504, Render's proxy answers 429 with
+ * `x-render-routing: hibernate-rate-limited` (sometimes as a Cloudflare
+ * challenge HTML page) while a sleeping service spins up. Our own API
+ * rate limiter answers 429 as JSON, so JSON 429s are NOT retried.
+ */
+function isWakeResponse(res) {
+  if (COLD_START_STATUSES.has(res.status)) return true
+  if (res.status !== 429) return false
+  const route = res.headers.get('x-render-routing') || ''
+  if (/hibernate/i.test(route)) return true
+  const type = res.headers.get('content-type') || ''
+  return !type.includes('application/json')
+}
+
 async function fetchWithWakeRetry(path, options) {
   // attempt 1 is immediate; up to 4 more at 10s intervals ≈ 50s patience
   for (let attempt = 1; ; attempt++) {
@@ -47,7 +63,7 @@ async function fetchWithWakeRetry(path, options) {
       await sleep(WAKE_RETRY_WAIT_MS)
       continue
     }
-    if (!COLD_START_STATUSES.has(res.status) || attempt >= WAKE_RETRY_MAX) return res
+    if (!isWakeResponse(res) || attempt >= WAKE_RETRY_MAX) return res
     await sleep(WAKE_RETRY_WAIT_MS)
   }
 }
