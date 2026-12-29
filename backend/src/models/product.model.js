@@ -84,6 +84,17 @@ const productSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    // Shipping + internal costing (admin only; never sent in public product data)
+    weightGrams: {
+      type: Number,
+      min: 1,
+      default: null, // null → shipping config default packed weight
+    },
+    costPrice: {
+      type: Number,
+      min: 0,
+      default: null, // production cost — internal use only
+    },
     variants: {
       type: [variantSchema],
       default: [],

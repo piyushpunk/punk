@@ -72,13 +72,15 @@ const updateAddress = asyncHandler(async (req, res) => {
   const address = user?.addresses.id(id);
   if (!address) throw new ApiError(404, "Address not found");
 
-  const { label, line1, line2, city, state, pincode } = req.body;
+  const { label, line1, line2, city, state, pincode, country, countryCode } = req.body;
   if (label !== undefined) address.label = label;
   if (line1 !== undefined) address.line1 = line1;
   if (line2 !== undefined) address.line2 = line2;
   if (city !== undefined) address.city = city;
   if (state !== undefined) address.state = state;
   if (pincode !== undefined) address.pincode = pincode;
+  if (country !== undefined) address.country = country;
+  if (countryCode !== undefined) address.countryCode = String(countryCode).toUpperCase();
 
   if (req.body.isDefault === true) {
     user.addresses.forEach((a) => {

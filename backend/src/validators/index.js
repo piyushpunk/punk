@@ -67,15 +67,34 @@ export const updateProfileSchema = z.object({
 });
 
 export const addAddressSchema = z.object({
-  body: z.object({
-    label: z.string().trim().optional(),
-    line1: z.string().trim().min(4, "line1 is required"),
-    line2: z.string().trim().optional(),
-    city: z.string().trim().min(2, "city is required"),
-    state: z.string().trim().min(2, "state is required"),
-    pincode: z.string().trim().regex(/^\d{6}$/, "pincode must be 6 digits"),
-    isDefault: z.boolean().optional(),
-  }),
+  body: z
+    .object({
+      label: z.string().trim().optional(),
+      line1: z.string().trim().min(4, "line1 is required"),
+      line2: z.string().trim().optional(),
+      city: z.string().trim().min(2, "city is required"),
+      state: z.string().trim().min(2, "state is required"),
+      // India keeps the 6-digit PIN; international addresses use 2-12 chars.
+      pincode: z
+        .string()
+        .trim()
+        .min(2, "postal code is required")
+        .max(12, "postal code is too long")
+        .regex(/^[A-Za-z0-9][A-Za-z0-9 -]*$/, "postal code is invalid"),
+      country: z.string().trim().min(2).max(80).optional(),
+      countryCode: z
+        .string()
+        .trim()
+        .toUpperCase()
+        .regex(/^[A-Z]{2}$/, "country code must be 2 letters")
+        .optional(),
+      isDefault: z.boolean().optional(),
+    })
+    .superRefine((b, ctx) => {
+      if ((b.countryCode || "IN") === "IN" && !/^\d{6}$/.test(b.pincode)) {
+        ctx.addIssue({ code: "custom", path: ["pincode"], message: "Indian pincode must be 6 digits" });
+      }
+    }),
 });
 
 export const idParamSchema = z.object({
@@ -161,6 +180,8 @@ export const createProductSchema = z.object({
     category: objectId,
     brand: objectId,
     basePrice: z.coerce.number().min(0, "basePrice must be >= 0"),
+    weightGrams: z.coerce.number().min(1).max(50000).nullish(),
+    costPrice: z.coerce.number().min(0).nullish(),
     variants: z.array(variantSchema).min(1, "at least one variant is required"),
     isFeatured: z.boolean().optional(),
     collections: z.array(z.string().trim().toLowerCase()).optional(),
@@ -176,6 +197,8 @@ export const updateProductSchema = z.object({
       category: objectId.optional(),
       brand: objectId.optional(),
       basePrice: z.coerce.number().min(0).optional(),
+      weightGrams: z.coerce.number().min(1).max(50000).nullish(),
+      costPrice: z.coerce.number().min(0).nullish(),
       isFeatured: z.boolean().optional(),
       collections: z.array(z.string().trim().toLowerCase()).optional(),
       variants: z.array(variantSchema).min(1).optional(),
@@ -259,7 +282,139 @@ export const checkoutSchema = z.object({
   body: z.object({
     addressId: objectId,
     couponCode: z.string().trim().optional().transform((v) => (v ? v.toUpperCase() : v)),
+    // Server-stored shipping quote + chosen service. The server never accepts
+    // a client-side shipping price.
+    shippingQuoteId: objectId.optional(),
+    shippingServiceCode: z.string().trim().max(120).optional(),
   }),
+});
+
+// ─── Shipping ────────────────────────────────────────────────────────────────
+export const shippingRatesSchema = z.object({
+  body: z.object({ addressId: objectId }),
+});
+
+const shippingZoneEnum = z.enum([
+  "India",
+  "USA",
+  "UK",
+  "Canada",
+  "Australia",
+  "Europe",
+  "Asia",
+  "Rest of World",
+]);
+
+const postalOverrideSchema = z.object({
+  prefix: z.string().trim().min(1).max(10),
+  economyInr: z.coerce.number().min(0).nullish(),
+  expressInr: z.coerce.number().min(0).nullish(),
+  etaEconomyMin: z.coerce.number().min(0).nullish(),
+  etaEconomyMax: z.coerce.number().min(0).nullish(),
+  etaExpressMin: z.coerce.number().min(0).nullish(),
+  etaExpressMax: z.coerce.number().min(0).nullish(),
+});
+
+export const adminShippingConfigSchema = z.object({
+  body: z
+    .object({
+      origin: z
+        .object({
+          pincode: z.string().trim().min(3).max(12).optional(),
+          city: z.string().trim().min(2).max(80).optional(),
+          state: z.string().trim().min(2).max(80).optional(),
+          country: z.string().trim().min(2).max(80).optional(),
+          countryCode: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/).optional(),
+        })
+        .optional(),
+      parcel: z
+        .object({
+          defaultWeightGrams: z.coerce.number().min(1).max(50000).optional(),
+          maxWeightPerParcelGrams: z.coerce.number().min(1).max(50000).optional(),
+          lengthCm: z.coerce.number().min(1).max(300).optional(),
+          widthCm: z.coerce.number().min(1).max(300).optional(),
+          heightCm: z.coerce.number().min(1).max(300).optional(),
+        })
+        .optional(),
+      volumetricDivisors: z
+        .object({
+          shiprocket: z.coerce.number().min(1).optional(),
+          dhl: z.coerce.number().min(1).optional(),
+          ups: z.coerce.number().min(1).optional(),
+          indiapost: z.coerce.number().min(1).optional(),
+          fallback: z.coerce.number().min(1).optional(),
+        })
+        .optional(),
+      pricing: z
+        .object({
+          markupPercent: z.coerce.number().min(0).max(1000).optional(),
+          fixedBufferInr: z.coerce.number().min(0).optional(),
+          minShippingChargeInr: z.coerce.number().min(0).optional(),
+          freeShippingThresholdInr: z.coerce.number().min(0).optional(),
+          currencyConversionBufferPercent: z.coerce.number().min(0).max(100).optional(),
+          packagingCostInr: z.coerce.number().min(0).optional(),
+          shippingGstPercent: z.coerce.number().min(0).max(100).optional(),
+          paymentGatewayFeePercent: z.coerce.number().min(0).max(100).optional(),
+          defaultProductionCostInr: z.coerce.number().min(0).optional(),
+          taxPercent: z.coerce.number().min(0).max(100).optional(),
+        })
+        .optional(),
+      providers: z
+        .object({
+          shiprocket: z.object({ enabled: z.boolean() }).optional(),
+          dhl: z.object({ enabled: z.boolean() }).optional(),
+          ups: z.object({ enabled: z.boolean() }).optional(),
+          indiapost: z.object({ enabled: z.boolean() }).optional(),
+        })
+        .optional(),
+      quoteTtlMinutes: z.coerce.number().int().min(1).max(120).optional(),
+    })
+    .strip(),
+});
+
+const countryBase = {
+  name: z.string().trim().min(2).max(80),
+  zone: shippingZoneEnum,
+  enabled: z.boolean().optional(),
+  fallbackEconomyInr: z.coerce.number().min(0),
+  fallbackExpressInr: z.coerce.number().min(0),
+  fallbackEtaEconomyMin: z.coerce.number().min(0).optional(),
+  fallbackEtaEconomyMax: z.coerce.number().min(0).optional(),
+  fallbackEtaExpressMin: z.coerce.number().min(0).optional(),
+  fallbackEtaExpressMax: z.coerce.number().min(0).optional(),
+  markupPercent: z.coerce.number().min(0).nullish(),
+  postalOverrides: z.array(postalOverrideSchema).max(50).optional(),
+};
+
+export const adminCreateCountrySchema = z.object({
+  body: z.object({
+    code: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, "code must be 2 letters"),
+    ...countryBase,
+  }),
+});
+
+export const adminUpdateCountrySchema = z.object({
+  params: z.object({ id: objectId }),
+  body: z
+    .object({
+      name: countryBase.name.optional(),
+      zone: countryBase.zone.optional(),
+      enabled: countryBase.enabled,
+      fallbackEconomyInr: countryBase.fallbackEconomyInr.optional(),
+      fallbackExpressInr: countryBase.fallbackExpressInr.optional(),
+      fallbackEtaEconomyMin: countryBase.fallbackEtaEconomyMin,
+      fallbackEtaEconomyMax: countryBase.fallbackEtaEconomyMax,
+      fallbackEtaExpressMin: countryBase.fallbackEtaExpressMin,
+      fallbackEtaExpressMax: countryBase.fallbackEtaExpressMax,
+      markupPercent: countryBase.markupPercent,
+      postalOverrides: countryBase.postalOverrides,
+    })
+    .strip(),
+});
+
+export const adminSetActualShippingCostSchema = z.object({
+  params: z.object({ id: objectId }),
+  body: z.object({ actualCostInr: z.coerce.number().min(0).nullish() }),
 });
 
 export const updateStatusSchema = z.object({

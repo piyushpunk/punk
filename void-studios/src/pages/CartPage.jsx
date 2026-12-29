@@ -5,7 +5,7 @@ import { useCurrency } from '../context/CurrencyContext'
 import { useSeo } from '../lib/seo'
 import ProductImage from '../components/ProductImage'
 import { BagIcon, TrashIcon, PlusIcon, MinusIcon } from '../components/Icons'
-import { PROMO_CODES, SHIPPING_FLAT_RATE } from '../content/content'
+import { PROMO_CODES } from '../content/content'
 import { productHref } from '../lib/adapter'
 
 export default function CartPage() {
@@ -17,9 +17,8 @@ export default function CartPage() {
   const [promoError, setPromoError] = useState('')
 
   const discount = promo ? Math.round((cartSubtotal * promo.pct) / 100) : 0
-  // Shipping is free on every order (SHIPPING_FLAT_RATE = 0).
-  const shipping = cartSubtotal === 0 ? 0 : SHIPPING_FLAT_RATE
-  const total = cartSubtotal - discount + shipping
+  // Shipping is calculated server-side at checkout from the delivery address.
+  const total = cartSubtotal - discount
 
   const applyPromo = (e) => {
     e.preventDefault()
@@ -114,7 +113,7 @@ export default function CartPage() {
               )}
               <div className="flex justify-between">
                 <dt className="text-ink-soft">Shipping</dt>
-                <dd>{shipping === 0 ? 'FREE' : fmt(shipping)}</dd>
+                <dd className="text-xs text-ink-soft">Calculated at checkout</dd>
               </div>
               <div className="flex justify-between text-ink-soft text-xs">
                 <dt>Tax</dt>

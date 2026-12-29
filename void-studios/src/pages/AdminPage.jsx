@@ -408,6 +408,7 @@ export default function AdminPage() {
               + New Product
             </button>
             <Link to="/orders" className="ak-btn-outline">Manage Orders →</Link>
+            <Link to="/admin/shipping" className="ak-btn-outline">Shipping →</Link>
             <Link to="/admin/site-media" className="ak-btn-outline">Site Media →</Link>
             <Link to="/admin/traffic" className="ak-btn-outline">Traffic →</Link>
           </div>

@@ -23,6 +23,7 @@ import WishlistPage from './pages/WishlistPage'
 import OrdersPage, { OrderDetailPage } from './pages/OrdersPage'
 import AccountPage from './pages/AccountPage'
 import AdminPage from './pages/AdminPage'
+import AdminShippingPage from './pages/AdminShippingPage'
 import SiteMediaPage from './pages/SiteMediaPage'
 import TrafficPage from './pages/TrafficPage'
 import SearchPage from './pages/SearchPage'
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/orders/:id" element={<OrderDetailPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/shipping" element={<AdminShippingPage />} />
           <Route path="/admin/site-media" element={<SiteMediaPage />} />
           <Route path="/admin/traffic" element={<TrafficPage />} />
           <Route path="/search" element={<SearchPage />} />

@@ -16,6 +16,13 @@ import {
 
 // ─── Public ──────────────────────────────────────────────────────────────────
 
+/** Production cost is internal — never send it in public catalog responses. */
+const stripCost = (product) => {
+  const obj = typeof product.toObject === "function" ? product.toObject() : { ...product };
+  delete obj.costPrice;
+  return obj;
+};
+
 /**
  * GET /products — filtered, sorted, paginated listing.
  * Filters: category slug, brand slug, size, color, price range, search text,
@@ -82,7 +89,7 @@ const listProducts = asyncHandler(async (req, res) => {
   return res.status(200).json(
     new ApiResponse(
       200,
-      { products, page, limit, total, totalPages: Math.ceil(total / limit) },
+      { products: products.map((p) => stripCost(p)), page, limit, total, totalPages: Math.ceil(total / limit) },
       "Products fetched"
     )
   );
@@ -97,7 +104,7 @@ const getProductBySlug = asyncHandler(async (req, res) => {
     .populate("brand", "name slug logoUrl");
   ensureFound(product, "Product not found");
 
-  return res.status(200).json(new ApiResponse(200, { product }, "Product fetched"));
+  return res.status(200).json(new ApiResponse(200, { product: stripCost(product) }, "Product fetched"));
 });
 
 /** GET /products/:id/related — same category, excluding self. */
@@ -116,7 +123,7 @@ const getRelated = asyncHandler(async (req, res) => {
     .limit(8)
     .populate("brand", "name slug");
 
-  return res.status(200).json(new ApiResponse(200, { related }, "Related products"));
+  return res.status(200).json(new ApiResponse(200, { related: related.map((p) => stripCost(p)) }, "Related products"));
 });
 
 // ─── Admin ───────────────────────────────────────────────────────────────────
@@ -138,7 +145,7 @@ const prepareVariants = (productName, variants = []) =>
   }));
 
 const createProduct = asyncHandler(async (req, res) => {
-  const { name, description, category, brand, basePrice, variants, isFeatured, collections } = req.body;
+  const { name, description, category, brand, basePrice, variants, isFeatured, collections, weightGrams, costPrice } = req.body;
 
   await verifyProductRefs({ category, brand });
 
@@ -150,6 +157,8 @@ const createProduct = asyncHandler(async (req, res) => {
     category,
     brand,
     basePrice,
+    weightGrams: weightGrams ?? null,
+    costPrice: costPrice ?? null,
     variants: prepareVariants(name, variants),
     isFeatured: isFeatured || false,
     collections: collections || [],
@@ -160,7 +169,7 @@ const createProduct = asyncHandler(async (req, res) => {
 
 const updateProduct = asyncHandler(async (req, res) => {
   const { id } = req.validatedParams;
-  const { name, description, category, brand, basePrice, isFeatured, variants, collections } = req.body;
+  const { name, description, category, brand, basePrice, isFeatured, variants, collections, weightGrams, costPrice } = req.body;
 
   const product = await Product.findById(id);
   ensureFound(product, "Product not found");
@@ -176,6 +185,8 @@ const updateProduct = asyncHandler(async (req, res) => {
   if (category !== undefined) product.category = category;
   if (brand !== undefined) product.brand = brand;
   if (basePrice !== undefined) product.basePrice = basePrice;
+  if (weightGrams !== undefined) product.weightGrams = weightGrams;
+  if (costPrice !== undefined) product.costPrice = costPrice;
   if (isFeatured !== undefined) product.isFeatured = isFeatured;
   if (collections !== undefined) product.collections = collections;
 

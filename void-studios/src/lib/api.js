@@ -200,6 +200,28 @@ export const api = {
     request(`/reviews/${encodeURIComponent(productId)}`, { method: 'POST', body }),
   deleteReview: (id) => request(`/reviews/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
+  // shipping — destination countries + server-side rate quote for the cart
+  shippingCountries: () => request('/shipping/countries'),
+  shippingRates: (addressId) =>
+    request('/shipping/rates', { method: 'POST', body: { addressId } }),
+
+  // admin — shipping settings, country rates, cost report
+  adminShippingOverview: () => request('/shipping/admin/overview'),
+  adminUpdateShippingConfig: (body) =>
+    request('/shipping/admin/config', { method: 'PATCH', body }),
+  adminCreateShippingCountry: (body) =>
+    request('/shipping/admin/countries', { method: 'POST', body }),
+  adminUpdateShippingCountry: (id, body) =>
+    request(`/shipping/admin/countries/${id}`, { method: 'PATCH', body }),
+  adminDeleteShippingCountry: (id) =>
+    request(`/shipping/admin/countries/${id}`, { method: 'DELETE' }),
+  adminShippingOrders: () => request('/shipping/admin/orders'),
+  adminSetActualShippingCost: (id, actualCostInr) =>
+    request(`/shipping/admin/orders/${id}/actual-cost`, {
+      method: 'PATCH',
+      body: { actualCostInr },
+    }),
+
   // orders — customer + admin
   myOrders: () => request('/orders/me'),
   adminAllOrders: (params = {}) =>

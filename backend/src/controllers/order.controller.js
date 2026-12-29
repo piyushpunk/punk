@@ -14,6 +14,13 @@ import { calcCouponDiscount, generateOrderNumber, pagination, ensureFound } from
 import { razorpayConfigured, createRazorpayOrder } from "../utils/razorpay.js";
 import { sendEmail } from "../utils/email.js";
 import { orderPlacedEmail, orderConfirmedEmail, orderStatusEmail } from "../utils/orderEmails.js";
+import {
+  getConfig,
+  seedCountriesIfEmpty,
+  resolveQuoteForCheckout,
+  fallbackShippingForCheckout,
+  computeInternalCost,
+} from "../utils/shipping/engine.js";
 
 // Order emails are a courtesy, never a correctness step: a failed send is
 // logged (with the reason Brevo reported) and the order flow continues.
@@ -39,8 +46,25 @@ const sendOrderEmail = async (to, template) => {
  * orders, no lost stock. Razorpay order creation and the inventory audit log
  * happen AFTER commit (non-critical, retried/logged on failure).
  */
+/**
+ * Removes internal cost / margin fields before an order reaches a customer.
+ * Admin responses keep the full document.
+ */
+const customerOrder = (order) => {
+  const obj = typeof order.toObject === "function" ? order.toObject() : { ...order };
+  delete obj.shippingInternal;
+  if (obj.selectedShipping) {
+    delete obj.selectedShipping.courierCostInr;
+  }
+  return obj;
+};
+
 const checkout = asyncHandler(async (req, res) => {
-  const { addressId, couponCode } = req.body;
+  const { addressId, couponCode, shippingQuoteId, shippingServiceCode } = req.body;
+
+  // Shipping settings + destination table (outside the transaction).
+  await seedCountriesIfEmpty();
+  const shippingCfg = await getConfig();
 
   const session = await mongoose.startSession();
   let result;
@@ -71,6 +95,7 @@ const checkout = asyncHandler(async (req, res) => {
       //    The stock guard lives in the same update as the decrement, so two
       //    concurrent checkouts can never both take the last unit.
       const orderItems = [];
+      const shipmentItems = []; // weight + cost inputs for the shipping engine
       let subtotal = 0;
       for (const item of cart.items) {
         // eslint-disable-next-line no-await-in-loop
@@ -108,6 +133,11 @@ const checkout = asyncHandler(async (req, res) => {
           quantity: item.quantity,
           priceAtOrder: unitPrice,
         });
+        shipmentItems.push({
+          quantity: item.quantity,
+          weightGrams: product.weightGrams,
+          costPrice: product.costPrice,
+        });
       }
 
       // 5. Totals — computed once, server-side.
@@ -119,9 +149,52 @@ const checkout = asyncHandler(async (req, res) => {
         discount = calcCouponDiscount(coupon, subtotal);
       }
       const afterDiscount = subtotal - discount;
-      // FREE_SHIPPING_THRESHOLD is 0 (no free tier) — flat SHIPPING_FEE on every order.
-      const shippingFee = afterDiscount === 0 ? 0 : SHIPPING_FEE;
-      const total = afterDiscount + shippingFee;
+
+      // 5b. Shipping — server-side only. A client cannot send a price: either a
+      // stored, unexpired quote for this user + address + cart is used, or the
+      // current fallback rate is recalculated here.
+      let shipOption;
+      let shipParcel;
+      let shipQuoteId = null;
+      if (shippingQuoteId && shippingServiceCode) {
+        const resolved = await resolveQuoteForCheckout({
+          quoteId: shippingQuoteId,
+          serviceCode: shippingServiceCode,
+          userId: req.user._id,
+          address,
+          items: shipmentItems,
+          cfg: shippingCfg,
+        });
+        shipOption = resolved.option;
+        shipParcel = resolved.parcel;
+        shipQuoteId = resolved.quote._id;
+      } else {
+        const resolved = await fallbackShippingForCheckout({
+          address,
+          items: shipmentItems,
+          subtotal,
+          cfg: shippingCfg,
+        });
+        shipOption = resolved.option;
+        shipParcel = resolved.parcel;
+      }
+
+      const threshold = Number(shippingCfg.pricing.freeShippingThresholdInr) || 0;
+      const freeShip = threshold > 0 && afterDiscount >= threshold;
+      const shippingFee = afterDiscount === 0 || freeShip ? 0 : shipOption.customerChargeInr;
+      const taxPercent = Number(shippingCfg.pricing.taxPercent) || 0;
+      const taxInr = Math.round((afterDiscount + shippingFee) * (taxPercent / 100));
+      const total = afterDiscount + shippingFee + taxInr;
+
+      const internal = computeInternalCost({
+        items: shipmentItems,
+        subtotal,
+        discount,
+        shippingCharge: shippingFee,
+        courierCostInr: shipOption.courierCostInr,
+        parcels: shipParcel.parcels,
+        cfg: shippingCfg,
+      });
 
       // 6. Order (immutable snapshot) + Payment in the same transaction.
       const [order] = await Order.create(
@@ -137,12 +210,33 @@ const checkout = asyncHandler(async (req, res) => {
               city: address.city,
               state: address.state,
               pincode: address.pincode,
+              country: address.country || "India",
+              countryCode: address.countryCode || "IN",
             },
             couponApplied: coupon ? coupon._id : null,
             subtotal,
             discount,
             shippingFee,
+            taxInr,
             total,
+            selectedShipping: {
+              quoteId: shipQuoteId,
+              serviceCode: shipOption.serviceCode,
+              carrier: shipOption.carrier,
+              serviceName: shipOption.serviceName,
+              tier: shipOption.tier,
+              source: shipOption.source,
+              etaMinDays: shipOption.etaMinDays,
+              etaMaxDays: shipOption.etaMaxDays,
+              customerChargeInr: shippingFee,
+              courierCostInr: shipOption.courierCostInr,
+              trackingSupported: Boolean(shipOption.trackingSupported),
+            },
+            shippingInternal: {
+              ...internal,
+              estimatedCourierCostInr: shipOption.courierCostInr,
+              actualCourierCostInr: null,
+            },
             currentStatus: "pending_payment",
             statusTimeline: [
               { status: "pending_payment", note: "Order placed", changedBy: req.user._id, timestamp: new Date() },
@@ -235,7 +329,7 @@ const checkout = asyncHandler(async (req, res) => {
     new ApiResponse(
       201,
       {
-        order: result.order,
+        order: customerOrder(result.order),
         payment: {
           id: result.payment._id,
           status: result.payment.status,
@@ -268,7 +362,11 @@ const getMyOrders = asyncHandler(async (req, res) => {
   ]);
 
   return res.status(200).json(
-    new ApiResponse(200, { orders, page, limit, total, totalPages: Math.ceil(total / limit) }, "Orders fetched")
+    new ApiResponse(
+      200,
+      { orders: orders.map(customerOrder), page, limit, total, totalPages: Math.ceil(total / limit) },
+      "Orders fetched"
+    )
   );
 });
 
@@ -283,7 +381,8 @@ const getOrderById = asyncHandler(async (req, res) => {
     throw new ApiError(403, "You do not have access to this order");
   }
 
-  return res.status(200).json(new ApiResponse(200, { order }, "Order fetched"));
+  const isAdmin = req.user.role === "admin";
+  return res.status(200).json(new ApiResponse(200, { order: isAdmin ? order : customerOrder(order) }, "Order fetched"));
 });
 
 // ─── POST /orders/:id/cancel — customer, pre-shipment only, restocks ────────
@@ -340,7 +439,7 @@ const cancelOrder = asyncHandler(async (req, res) => {
     console.error("InventoryLog write failed (cancel unaffected):", err.message);
   }
 
-  return res.status(200).json(new ApiResponse(200, { order: cancelled }, "Order cancelled"));
+  return res.status(200).json(new ApiResponse(200, { order: customerOrder(cancelled) }, "Order cancelled"));
 });
 
 // ─── Admin ───────────────────────────────────────────────────────────────────

@@ -385,7 +385,24 @@ export function OrderDetailPage() {
                 {order.discount > 0 && (
                   <div className="flex justify-between"><dt className="text-ink-soft">Discount</dt><dd>−{fmt(order.discount)}</dd></div>
                 )}
-                <div className="flex justify-between"><dt className="text-ink-soft">Shipping</dt><dd>{order.shippingFee === 0 ? 'FREE' : fmt(order.shippingFee)}</dd></div>
+                <div className="flex justify-between">
+                  <dt className="text-ink-soft">
+                    Shipping
+                    {order.selectedShipping?.carrier && (
+                      <span className="block text-[10px] uppercase tracking-[0.14em]">
+                        {order.selectedShipping.carrier}
+                        {order.selectedShipping.serviceName ? ` — ${order.selectedShipping.serviceName}` : ''}
+                        {order.selectedShipping.etaMinDays || order.selectedShipping.etaMaxDays
+                          ? ` (est. ${order.selectedShipping.etaMinDays ?? ''}${order.selectedShipping.etaMaxDays ? `–${order.selectedShipping.etaMaxDays}` : ''} days)`
+                          : ''}
+                      </span>
+                    )}
+                  </dt>
+                  <dd>{order.shippingFee === 0 ? 'FREE' : fmt(order.shippingFee)}</dd>
+                </div>
+                {order.taxInr > 0 && (
+                  <div className="flex justify-between"><dt className="text-ink-soft">Taxes</dt><dd>{fmt(order.taxInr)}</dd></div>
+                )}
                 <div className="flex justify-between border-t border-line-soft pt-3 text-base font-semibold"><dt>Total</dt><dd>{fmt(order.total)}</dd></div>
               </dl>
               {currency !== 'INR' && (
@@ -408,7 +425,18 @@ export function OrderDetailPage() {
                 {order.shippingAddress.line2 ? `, ${order.shippingAddress.line2}` : ''}
                 <br />
                 {order.shippingAddress.city}, {order.shippingAddress.state} — {order.shippingAddress.pincode}
+                {order.shippingAddress.country ? (
+                  <>
+                    <br />
+                    {order.shippingAddress.country}
+                  </>
+                ) : null}
               </p>
+              {order.selectedShipping?.source === 'fallback' && (
+                <p className="mt-2 text-[11px] leading-relaxed text-ink-soft">
+                  Standard shipping rate. Delivery time is an estimate, not a guaranteed date. Customs duties or import taxes may be payable on delivery.
+                </p>
+              )}
             </div>
 
             {canCancel && (

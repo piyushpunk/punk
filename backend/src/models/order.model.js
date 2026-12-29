@@ -72,6 +72,8 @@ const orderSchema = new mongoose.Schema(
         city: { type: String, required: true },
         state: { type: String, required: true },
         pincode: { type: String, required: true },
+        country: { type: String, default: "India" },
+        countryCode: { type: String, default: "IN", uppercase: true },
       },
       required: true,
     },
@@ -83,7 +85,41 @@ const orderSchema = new mongoose.Schema(
     subtotal: { type: Number, required: true, min: 0 },
     discount: { type: Number, required: true, min: 0, default: 0 },
     shippingFee: { type: Number, required: true, min: 0, default: 0 },
+    taxInr: { type: Number, min: 0, default: 0 },
     total: { type: Number, required: true, min: 0 },
+    // Selected shipping service + quote snapshot (customer-visible parts only;
+    // courierCostInr is stripped before any customer response).
+    selectedShipping: {
+      type: {
+        quoteId: { type: mongoose.Schema.Types.ObjectId, ref: "ShippingQuote", default: null },
+        serviceCode: { type: String, default: "" },
+        carrier: { type: String, default: "" },
+        serviceName: { type: String, default: "" },
+        tier: { type: String, enum: ["economy", "express", ""], default: "" },
+        source: { type: String, enum: ["live", "fallback", ""], default: "" },
+        etaMinDays: { type: Number, default: null },
+        etaMaxDays: { type: Number, default: null },
+        customerChargeInr: { type: Number, default: 0, min: 0 },
+        courierCostInr: { type: Number, default: 0, min: 0 }, // internal estimate
+        trackingSupported: { type: Boolean, default: false },
+      },
+      default: null,
+    },
+    // Internal cost breakdown + actual courier invoice — ADMIN ONLY.
+    shippingInternal: {
+      type: {
+        estimatedCourierCostInr: { type: Number, default: 0 },
+        actualCourierCostInr: { type: Number, default: null },
+        productionCostInr: { type: Number, default: 0 },
+        packagingCostInr: { type: Number, default: 0 },
+        shippingGstInr: { type: Number, default: 0 },
+        gatewayFeeInr: { type: Number, default: 0 },
+        otherCostInr: { type: Number, default: 0 },
+        totalCostInr: { type: Number, default: 0 },
+        contributionMarginInr: { type: Number, default: 0 },
+      },
+      default: null,
+    },
     currentStatus: {
       type: String,
       enum: OrderStatus,
